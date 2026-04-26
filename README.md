@@ -19,6 +19,17 @@ A **stateful AI system** that detects trading psychology patterns and delivers *
 
 ---
 
+## 🌐 Live Demo
+
+**https://nevup-ai-engine-production.up.railway.app**
+
+```bash
+# No setup needed — hit it directly
+curl https://nevup-ai-engine-production.up.railway.app/health
+```
+
+---
+
 ## 🚀 Run in One Step
 
 ```bash
