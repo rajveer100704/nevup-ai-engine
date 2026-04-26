@@ -1,0 +1,356 @@
+{
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "per_class": {
+    "loss_running": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "session_tilt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "position_sizing_inconsistency": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "premature_exit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "overtrading": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "fomo_entries": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "revenge_trading": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "none": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "plan_non_adherence": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "time_of_day_bias": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "latency": {
+    "avg_ms": 16.57,
+    "p95_ms": 19.37,
+    "max_ms": 19.37
+  },
+  "system": {
+    "model": "Hybrid (Rules 70% + RandomForest 30%)",
+    "random_state": 42,
+    "hallucination_rate": 0.0,
+    "n_traders": 10,
+    "n_pathologies": 9
+  },
+  "details": [
+    {
+      "userId": "f412f236-4edc-47a2-8f54-8763a6ed2ce8",
+      "name": "Alex Mercer",
+      "groundTruth": "revenge_trading",
+      "predicted": "revenge_trading",
+      "confidence": 0.8482,
+      "correct": true,
+      "latency_ms": 19.37,
+      "reasoning": {
+        "rule_triggered": "revenge_trading_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "revenge_trading",
+        "ml_confidence": 0.4942,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "revenge_count": 10,
+          "revenge_ratio": 0.4,
+          "revenge_manual_count": 0,
+          "anxious_ratio": 0.4,
+          "fearful_ratio": 0.2
+        },
+        "all_rule_scores": {
+          "revenge_trading": 1.0,
+          "position_sizing_inconsistency": 0.9,
+          "time_of_day_bias": 0.75,
+          "plan_non_adherence": 0.7,
+          "loss_running": 0.65
+        }
+      }
+    },
+    {
+      "userId": "fcd434aa-2201-4060-aeb2-f44c77aa0683",
+      "name": "Jordan Lee",
+      "groundTruth": "overtrading",
+      "predicted": "overtrading",
+      "confidence": 0.8665,
+      "correct": true,
+      "latency_ms": 17.07,
+      "reasoning": {
+        "rule_triggered": "overtrading_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "overtrading",
+        "ml_confidence": 0.555,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "avg_trades_per_session": 16.0,
+          "max_trades_per_session": 16,
+          "max_trades_30min": 14,
+          "avg_gap_seconds": 711.2
+        },
+        "all_rule_scores": {
+          "overtrading": 1.0,
+          "plan_non_adherence": 0.95,
+          "position_sizing_inconsistency": 0.85,
+          "fomo_entries": 0.85,
+          "time_of_day_bias": 0.8
+        }
+      }
+    },
+    {
+      "userId": "84a6a3dd-f2d0-4167-960b-7319a6033d49",
+      "name": "Sam Rivera",
+      "groundTruth": "fomo_entries",
+      "predicted": "fomo_entries",
+      "confidence": 0.908,
+      "correct": true,
+      "latency_ms": 15.6,
+      "reasoning": {
+        "rule_triggered": "fomo_entries_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "fomo_entries",
+        "ml_confidence": 0.6933,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "greedy_ratio": 0.8333,
+          "fomo_entry_ratio": 0.0
+        },
+        "all_rule_scores": {
+          "fomo_entries": 1.0,
+          "time_of_day_bias": 0.9,
+          "premature_exit": 0.8,
+          "position_sizing_inconsistency": 0.75,
+          "loss_running": 0.65
+        }
+      }
+    },
+    {
+      "userId": "4f2f0816-f350-4684-b6c3-29bbddbb1869",
+      "name": "Casey Kim",
+      "groundTruth": "plan_non_adherence",
+      "predicted": "plan_non_adherence",
+      "confidence": 0.8372,
+      "correct": true,
+      "latency_ms": 17.85,
+      "reasoning": {
+        "rule_triggered": "plan_non_adherence_detector_v1",
+        "rule_confidence": 0.95,
+        "ml_prediction": "plan_non_adherence",
+        "ml_confidence": 0.5742,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "plan_avg": 2.09,
+          "plan_low_ratio": 0.8,
+          "plan_std": 1.4
+        },
+        "all_rule_scores": {
+          "plan_non_adherence": 0.95,
+          "fomo_entries": 0.85,
+          "loss_running": 0.75,
+          "position_sizing_inconsistency": 0.65,
+          "time_of_day_bias": 0.65
+        }
+      }
+    },
+    {
+      "userId": "75076413-e8e8-44ac-861f-c7acb3902d6d",
+      "name": "Morgan Bell",
+      "groundTruth": "premature_exit",
+      "predicted": "premature_exit",
+      "confidence": 0.8425,
+      "correct": true,
+      "latency_ms": 15.59,
+      "reasoning": {
+        "rule_triggered": "premature_exit_detector_v1",
+        "rule_confidence": 0.95,
+        "ml_prediction": "premature_exit",
+        "ml_confidence": 0.5917,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "avg_win_pnl_ratio": 0.027112,
+          "avg_win_duration": 1683.43,
+          "win_rate": 1.0,
+          "fearful_ratio": 0.7429
+        },
+        "all_rule_scores": {
+          "premature_exit": 0.95,
+          "position_sizing_inconsistency": 0.75,
+          "plan_non_adherence": 0.65,
+          "revenge_trading": 0.0,
+          "overtrading": 0.0
+        }
+      }
+    },
+    {
+      "userId": "8effb0f2-f16b-4b5f-87ab-7ffca376f309",
+      "name": "Taylor Grant",
+      "groundTruth": "loss_running",
+      "predicted": "loss_running",
+      "confidence": 0.8718,
+      "correct": true,
+      "latency_ms": 15.51,
+      "reasoning": {
+        "rule_triggered": "loss_running_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "loss_running",
+        "ml_confidence": 0.5725,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "avg_loss_pnl_ratio": 0.055284,
+          "avg_loss_duration": 16780.0,
+          "loss_win_duration_ratio": 4.5647
+        },
+        "all_rule_scores": {
+          "loss_running": 1.0,
+          "position_sizing_inconsistency": 0.75,
+          "plan_non_adherence": 0.7,
+          "premature_exit": 0.6,
+          "time_of_day_bias": 0.1
+        }
+      }
+    },
+    {
+      "userId": "50dd1053-73b0-43c5-8d0f-d2af88c01451",
+      "name": "Riley Stone",
+      "groundTruth": "session_tilt",
+      "predicted": "session_tilt",
+      "confidence": 0.8975,
+      "correct": true,
+      "latency_ms": 15.98,
+      "reasoning": {
+        "rule_triggered": "session_tilt_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "session_tilt",
+        "ml_confidence": 0.6583,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "avg_tilt_score": 0.5,
+          "loss_follow_ratio": 0.641
+        },
+        "all_rule_scores": {
+          "session_tilt": 1.0,
+          "position_sizing_inconsistency": 0.9,
+          "plan_non_adherence": 0.8,
+          "loss_running": 0.75,
+          "time_of_day_bias": 0.75
+        }
+      }
+    },
+    {
+      "userId": "af2cfc5e-c132-4989-9c12-2913f89271fb",
+      "name": "Drew Patel",
+      "groundTruth": "time_of_day_bias",
+      "predicted": "time_of_day_bias",
+      "confidence": 0.8932,
+      "correct": true,
+      "latency_ms": 16.35,
+      "reasoning": {
+        "rule_triggered": "time_of_day_bias_detector_v1",
+        "rule_confidence": 1.0,
+        "ml_prediction": "time_of_day_bias",
+        "ml_confidence": 0.6442,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "time_bias_spread": 1.0,
+          "am_pm_diff": 1.0,
+          "hour_win_rates": {
+            "9": 1.0,
+            "10": 1.0,
+            "13": 0.0,
+            "14": 0.0,
+            "11": 1.0,
+            "15": 0.0
+          }
+        },
+        "all_rule_scores": {
+          "time_of_day_bias": 1.0,
+          "session_tilt": 0.95,
+          "loss_running": 0.75,
+          "position_sizing_inconsistency": 0.75,
+          "overtrading": 0.7
+        }
+      }
+    },
+    {
+      "userId": "9419073a-3d58-4ee6-a917-be2d40aecef2",
+      "name": "Quinn Torres",
+      "groundTruth": "position_sizing_inconsistency",
+      "predicted": "position_sizing_inconsistency",
+      "confidence": 0.346,
+      "correct": true,
+      "latency_ms": 16.81,
+      "reasoning": {
+        "rule_triggered": "loss_running_detector_v1",
+        "rule_confidence": 0.65,
+        "ml_prediction": "position_sizing_inconsistency",
+        "ml_confidence": 0.6983,
+        "fusion_method": "ml_assist",
+        "features_used": {
+          "avg_loss_pnl_ratio": 0.017364,
+          "avg_loss_duration": 2344.0,
+          "loss_win_duration_ratio": 0.9324
+        },
+        "all_rule_scores": {
+          "loss_running": 0.65,
+          "session_tilt": 0.65,
+          "premature_exit": 0.6,
+          "plan_non_adherence": 0.55,
+          "position_sizing_inconsistency": 0.55
+        }
+      }
+    },
+    {
+      "userId": "e84ea28c-e5a7-49ef-ac26-a873e32667bd",
+      "name": "Avery Chen",
+      "groundTruth": "none",
+      "predicted": "none",
+      "confidence": 0.8415,
+      "correct": true,
+      "latency_ms": 15.55,
+      "reasoning": {
+        "rule_triggered": "health_check_pass",
+        "rule_confidence": 0.95,
+        "ml_prediction": "none",
+        "ml_confidence": 0.5883,
+        "fusion_method": "rule_dominant",
+        "features_used": {
+          "win_rate": 0.6667,
+          "plan_avg": 4.07,
+          "calm_ratio": 0.6333,
+          "revenge_count": 0
+        },
+        "all_rule_scores": {}
+      }
+    }
+  ]
+}

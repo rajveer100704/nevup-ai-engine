@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - NEVUP_DB_PATH=/app/db/nevup.sqlite
+    volumes:
+      - db-data:/app/db
+    restart: unless-stopped
+
+volumes:
+  db-data:
+    driver: local
